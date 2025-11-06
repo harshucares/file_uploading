@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileShare - Upload &amp; Download Folders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h1>FileShare</h1>
+            </div>
+            <p class="subtitle">Upload folders, share instantly</p>
+        </header>
+
+        <!-- Warning Banner -->
+        <div class="warning-banner">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Files are stored in memory only and will be lost when you close this page. Maximum recommended size: 100MB total.</span>
+        </div>
+
+        <!-- Session Code Display -->
+        <div class="session-section" id="sessionSection" style="display: none;">
+            <div class="session-card">
+                <h3><i class="fas fa-key"></i> Your Session Code</h3>
+                <div class="session-code-display">
+                    <code id="sessionCode"></code>
+                    <button class="btn-copy" id="copyCodeBtn" title="Copy to clipboard">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <p class="session-hint">Share this code with others to let them access your files</p>
+            </div>
+        </div>
+
+        <!-- Access Code Input -->
+        <div class="access-section">
+            <div class="access-card">
+                <h3><i class="fas fa-unlock"></i> Access Shared Files</h3>
+                <div class="access-input-group">
+                    <input type="text" id="accessCodeInput" placeholder="Enter session code" maxlength="8">
+                    <button class="btn-primary" id="accessBtn">
+                        <i class="fas fa-sign-in-alt"></i> Access
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <i class="fas fa-folder-plus upload-icon"></i>
+                    <h2>Drag &amp; Drop Folder Here</h2>
+                    <p>or</p>
+                    <label for="folderInput" class="btn-upload">
+                        <i class="fas fa-upload"></i> Choose Folder
+                    </label>
+                    <input type="file" id="folderInput" webkitdirectory directory multiple style="display: none;">
+                    <p class="upload-hint">Supports all file types</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Progress -->
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <h3><i class="fas fa-spinner fa-spin"></i> Uploading Files...</h3>
+            <div class="progress-list" id="progressList"></div>
+        </div>
+
+        <!-- Files Display Section -->
+        <div class="files-section" id="filesSection" style="display: none;">
+            <div class="files-header">
+                <h3><i class="fas fa-file-archive"></i> Uploaded Files (<span id="fileCount">0</span>)</h3>
+                <button class="btn-download-all" id="downloadAllBtn">
+                    <i class="fas fa-download"></i> Download All as ZIP
+                </button>
+            </div>
+            <div class="files-stats">
+                <span><i class="fas fa-database"></i> Total Size: <strong id="totalSize">0 MB</strong></span>
+            </div>
+            <div class="files-grid" id="filesGrid"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><i class="fas fa-info-circle"></i> Files are session-based and temporary. Sharing works only during the current browser session.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
